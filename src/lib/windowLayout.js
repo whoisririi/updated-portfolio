@@ -22,10 +22,9 @@ export function clampPosition({ x, y }, size, bounds) {
   }
 }
 
-// Centered, with a small cascade so windows opened in turn don't hide each other.
-export function getInitialPosition(index, bounds) {
+export function getInitialPosition(index, bounds, centered = false) {
   const size = getWindowSize(bounds)
-  const shift = (index % 6) * 22 - 55
+  const shift = centered ? 0 : (index % 6) * 22 - 55
   return clampPosition(
     {
       x: (bounds.width - size.width) / 2 + shift,

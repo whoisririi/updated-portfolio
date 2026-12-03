@@ -1,10 +1,8 @@
 import { WingIcon } from './icons'
 
 const tones = {
-  primary:
-    'bg-linear-to-b from-primary-200 to-primary shadow-button active:shadow-[0_1px_0_var(--color-primary-400)]',
-  secondary:
-    'bg-linear-to-b from-secondary-200 to-secondary shadow-button-blue active:shadow-[0_1px_0_var(--color-secondary-300)]',
+  primary: 'bg-primary shadow-button active:shadow-[0_1px_0_var(--color-primary-400)]',
+  secondary: 'bg-secondary shadow-button-blue active:shadow-[0_1px_0_var(--color-secondary-300)]',
 }
 
 const sizes = {

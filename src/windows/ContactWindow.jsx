@@ -13,7 +13,7 @@ export default function ContactWindow({ openApp }) {
 
   return (
     <div className="grid gap-4">
-      <Card className="flex items-center gap-3 bg-linear-to-br from-primary-50 to-secondary-50">
+      <Card className="flex items-center gap-3 bg-primary-50 from-primary-50 to-secondary-50">
         <span className="grid size-10 flex-none place-items-center rounded-full bg-primary">
           <HeartIcon />
         </span>
@@ -52,7 +52,7 @@ export default function ContactWindow({ openApp }) {
             </div>
           </Card>
 
-          <Card className="grid content-start gap-3 bg-linear-to-br from-primary-50 to-secondary-50">
+          <Card className="grid content-start gap-3 bg-secondary-50 from-primary-50 to-secondary-50">
             <h3>Curious about me first?</h3>
             <p className="text-caption">Peek at who I am and what I have made before you say hi.</p>
             <div className="grid justify-items-center gap-2">

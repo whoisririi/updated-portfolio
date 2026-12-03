@@ -16,7 +16,8 @@
 
   /* ---- Fonts ---- */
   --font-display: "Pixelify Sans", "Courier New", monospace; /* headings, labels, buttons */
-  --font-body: "Nunito", system-ui, sans-serif; /* paragraphs, UI text */
+  --font-body: "Nunito", system-ui, sans-serif;
+    --font-hero: "Cherry Bomb One", "Pixelify Sans", system-ui, sans-serif;
 
   /* ---- Primary (pink) ---- */
   --color-primary-50: #f6dfeb;
@@ -213,6 +214,16 @@
     }
     50% {
       transform: rotate(-14deg) scale(1.06);
+    }
+  }
+  /* ---- Motion (hero clouds) ---- */
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  @keyframes drift {
+    from {
+      transform: translateX(-14px);
+    }
+    to {
+      transform: translateX(14px);
     }
   }
 }

@@ -1,7 +1,7 @@
 const tones = {
-  pink: 'bg-linear-to-br from-primary to-primary-50',
-  blue: 'bg-linear-to-br from-secondary to-secondary-50',
-  mix: 'bg-linear-to-br from-primary to-secondary',
+  pink: 'bg-primary-200',
+  blue: 'bg-secondary-200',
+  mix: 'bg-primary-100',
 }
 
 export default function Artwork({ src, alt, tone = 'mix', className = '', children }) {

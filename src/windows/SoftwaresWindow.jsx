@@ -46,7 +46,7 @@ export default function SoftwaresWindow() {
         Showing {visible.length} tools
       </p>
 
-      <Card className="bg-linear-to-br from-primary-50 to-secondary-50">
+      <Card className="">
         <p>{toolsNote}</p>
       </Card>
     </div>

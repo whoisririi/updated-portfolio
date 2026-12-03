@@ -23,7 +23,7 @@ export default function ClockWidget() {
         </div>
       </div>
 
-      <p className="mx-3 mt-3 rounded-xl bg-linear-to-br from-primary-50 to-secondary-50 p-3 text-center font-display text-base-dark">
+      <p className="mx-3 mt-3 rounded-xl bg-primary-50 p-3 text-center font-display text-base-dark">
         {widgets.tagline}
       </p>
 

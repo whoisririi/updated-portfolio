@@ -1,17 +1,19 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { apps } from '../data/apps'
 import { COMPACT_QUERY } from '../lib/breakpoints'
-import { background } from '../lib/assets'
 import { getInitialPosition } from '../lib/windowLayout'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useWindowManager } from '../hooks/useWindowManager'
 import DesktopIcon from './DesktopIcon'
+import HeroBackdrop from './hero/HeroBackdrop'
+import HeroContent from './hero/HeroContent'
 import Taskbar from './Taskbar'
 import WelcomeBar from './widgets/WelcomeBar'
 import Widgets from './widgets/Widgets'
 import Window from './Window'
 
-export default function Desktop() {
+// isReady turns true when the loading screen leaves; the welcome window then pops open.
+export default function Desktop({ isReady }) {
   const desktopRef = useRef(null)
   const [selectedId, setSelectedId] = useState(null)
   const isCompact = useMediaQuery(COMPACT_QUERY)
@@ -22,31 +24,48 @@ export default function Desktop() {
     (id) => {
       const bounds = desktopRef.current.getBoundingClientRect()
       const index = apps.findIndex((a) => a.id === id)
-      open(id, getInitialPosition(index, bounds))
+      open(id, getInitialPosition(index, bounds, apps[index].centered))
     },
     [open],
   )
+  const openContact = useCallback(() => openApp('contact'), [openApp])
+
+  // Greet the visitor: half a second after the loading screen is gone, open the welcome window.
+  useEffect(() => {
+    if (!isReady) return
+    const timer = setTimeout(() => openApp('welcome'), 500)
+    return () => clearTimeout(timer)
+  }, [isReady, openApp])
 
   return (
     <main
       ref={desktopRef}
       onClick={(e) => e.target === e.currentTarget && setSelectedId(null)}
-      style={background ? { backgroundImage: `url(${background})` } : undefined}
-      className={
-        'relative h-dvh w-full overflow-hidden ' +
-        (background ? 'bg-cover bg-center' : 'bg-linear-to-b from-secondary-200 via-primary-100 to-primary-50')
-      }
+      className="relative h-dvh w-full overflow-hidden bg-secondary-100"
     >
+      <HeroBackdrop />
+
+      {/* Wide screens: the hero sits in the middle, between the icons and the widgets. */}
+      {!isCompact && (
+        <section
+          aria-label="Introduction"
+          className="pointer-events-none absolute inset-0 z-0 grid place-items-center px-4 pt-6 pb-28 md:pl-56 lg:[@media(min-height:44rem)]:pr-80"
+        >
+          <HeroContent onContact={openContact} />
+        </section>
+      )}
+
       <Widgets />
 
       {/* Wide screens: icons sit where apps.js puts them. Compact screens: a scrollable grid above the taskbar. */}
       <div
         className={
           isCompact
-            ? 'absolute inset-x-0 top-0 bottom-24 grid grid-cols-3 content-start justify-items-center gap-y-6 overflow-y-auto px-4 pt-4 sm:grid-cols-6'
+            ? 'absolute inset-x-0 top-0 bottom-24 grid grid-cols-3 content-start justify-items-center gap-y-6 overflow-y-auto px-4 pt-4 sm:grid-cols-4'
             : undefined
         }
       >
+        {isCompact && <HeroContent className="col-span-full" onContact={openContact} />}
         {isCompact && <WelcomeBar />}
         {apps.map((app) => (
           <DesktopIcon
@@ -77,7 +96,7 @@ export default function Desktop() {
             onClose={manager.close}
             onMove={manager.move}
           >
-            <app.Content title={app.windowTitle} isOpen={w.isOpen} openApp={openApp} />
+            <app.Content title={app.windowTitle} isOpen={w.isOpen} openApp={openApp} closeApp={manager.close} />
           </Window>
         )
       })}

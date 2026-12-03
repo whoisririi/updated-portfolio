@@ -57,7 +57,7 @@ export default function LoadingScreen({ onLeave }) {
     <div
       role="status"
       className={
-        'fixed inset-0 z-1000 grid place-items-center bg-linear-to-b from-secondary-200 via-primary-100 to-primary-50 ' +
+        'fixed inset-0 z-1000 grid place-items-center bg-secondary-100 ' +
         'transition-[opacity,scale] duration-600 motion-reduce:transition-none ' +
         (phase === 'leaving' ? 'pointer-events-none scale-105 opacity-0' : 'opacity-100')
       }

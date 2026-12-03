@@ -9,7 +9,7 @@ export default function App() {
   return (
     <>
       <div inert={isLoading}>
-        <Desktop />
+        <Desktop isReady={!isLoading} />
       </div>
       <LoadingScreen onLeave={handleLeave} />
     </>
