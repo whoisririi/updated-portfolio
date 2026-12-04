@@ -7,6 +7,7 @@ import { useWindowManager } from '../hooks/useWindowManager'
 import DesktopIcon from './DesktopIcon'
 import HeroBackdrop from './hero/HeroBackdrop'
 import HeroContent from './hero/HeroContent'
+import PhonePager from './PhonePager'
 import Taskbar from './Taskbar'
 import WelcomeBar from './widgets/WelcomeBar'
 import Widgets from './widgets/Widgets'
@@ -29,6 +30,17 @@ export default function Desktop({ isReady }) {
     [open],
   )
   const openContact = useCallback(() => openApp('contact'), [openApp])
+
+  const icons = apps.map((app) => (
+    <DesktopIcon
+      key={app.id}
+      app={app}
+      isSelected={selectedId === app.id}
+      isCompact={isCompact}
+      onSelect={setSelectedId}
+      onOpen={openApp}
+    />
+  ))
 
   // Greet the visitor: half a second after the loading screen is gone, open the welcome window.
   useEffect(() => {
@@ -57,27 +69,21 @@ export default function Desktop({ isReady }) {
 
       <Widgets />
 
-      {/* Wide screens: icons sit where apps.js puts them. Compact screens: a scrollable grid above the taskbar. */}
-      <div
-        className={
-          isCompact
-            ? 'absolute inset-x-0 top-0 bottom-24 grid grid-cols-3 content-start justify-items-center gap-y-6 overflow-y-auto px-4 pt-4 sm:grid-cols-4'
-            : undefined
-        }
-      >
-        {isCompact && <HeroContent className="col-span-full" onContact={openContact} />}
-        {isCompact && <WelcomeBar />}
-        {apps.map((app) => (
-          <DesktopIcon
-            key={app.id}
-            app={app}
-            isSelected={selectedId === app.id}
-            isCompact={isCompact}
-            onSelect={setSelectedId}
-            onOpen={openApp}
-          />
-        ))}
-      </div>
+      {/* Wide screens: icons sit where apps.js puts them. Phones: two swipeable pages, like a home screen. */}
+      {isCompact ? (
+        <PhonePager labels={['intro', 'apps']}>
+          <div className="my-auto grid justify-items-center gap-5">
+            <HeroContent onContact={openContact} />
+            <p className="font-display text-caption text-secondary-400">swipe for the apps →</p>
+          </div>
+          <div className="grid grid-cols-3 content-start justify-items-center gap-y-6 sm:grid-cols-4">
+            <WelcomeBar />
+            {icons}
+          </div>
+        </PhonePager>
+      ) : (
+        icons
+      )}
 
       {apps.map((app) => {
         const w = windows[app.id]

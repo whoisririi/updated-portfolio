@@ -9,13 +9,10 @@ import { Flower, Heart, Sparkle, Star } from './Stickers'
 const inkText =
   '[-webkit-text-stroke:0.03em_var(--color-base-dark)] [paint-order:stroke_fill] [text-shadow:0.05em_0.06em_0_var(--color-primary-400)]'
 
-const tagStyles = [
-  '-rotate-3 bg-base-dirty-white',
-  'rotate-2 bg-primary-100',
-  '-rotate-2 bg-secondary-50',
-]
+// All tags sit straight (no rotation); only the fill color changes.
+const tagStyles = ['bg-base-dirty-white', 'bg-primary-100', 'bg-secondary-50']
 
-// The reading order: small lead-in, then the name, then roles, tags, status and a button.
+// The reading order: small lead-in, then the name, then roles, tags and a button.
 export default function HeroContent({ onContact, className = '' }) {
   return (
     <div className={`@container relative mx-auto flex w-full max-w-4xl flex-col items-center text-center ${className}`}>
@@ -51,13 +48,6 @@ export default function HeroContent({ onContact, className = '' }) {
           </li>
         ))}
       </ul>
-
-      <p className="mt-4 flex items-center gap-2 font-display text-caption text-base-dark">
-        <span aria-hidden="true" className="relative size-2.5 rounded-full bg-primary-400">
-          <span className="absolute -inset-1 animate-ring rounded-full border-2 border-primary-400 motion-reduce:animate-none" />
-        </span>
-        {hero.status}
-      </p>
 
       <div className="pointer-events-auto mt-6">
         <WingButton size="sm" onClick={onContact}>
